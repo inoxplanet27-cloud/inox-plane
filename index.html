@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0f5c52"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تسيير الشركة · Gestion · Company</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f1ea;--card:#fff;--ink:#1d2b2a;--mut:#6b7775;--line:#e4dfd3;--pri:#0f5c52;--pri2:#e8f1ef;--on:#fff;--ok:#2e7d4f;--warn:#b7791f;--bad:#c0392b}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101716;--card:#182120;--ink:#e8efed;--mut:#93a39f;--line:#2a3735;--pri:#4fc3ae;--pri2:#1c2f2c;--on:#0b1b18;--ok:#5fcf8b;--warn:#e0b04c;--bad:#ef7b6e}}
+:root[data-theme="dark"]{--bg:#101716;--card:#182120;--ink:#e8efed;--mut:#93a39f;--line:#2a3735;--pri:#4fc3ae;--pri2:#1c2f2c;--on:#0b1b18;--ok:#5fcf8b;--warn:#e0b04c;--bad:#ef7b6e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,Arial,sans-serif;padding-bottom:84px}
+header{padding:14px 14px 4px;max-width:860px;margin:auto}
+.top{display:flex;gap:8px;align-items:center}
+#co{flex:1;font-size:19px;font-weight:700;border:0;background:none;padding:4px 0;color:var(--ink)}
+.sub{font-size:12px;color:var(--mut);margin:0 0 8px}
+.set{display:flex;gap:8px}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.lang button{background:none;color:var(--mut);padding:7px 11px;font-weight:600;font-size:13px}
+.lang button.on{background:var(--pri);color:var(--on)}
+#cur{width:auto;padding:7px 8px;font-size:13px}
+main{padding:6px 14px;max-width:860px;margin:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:18px;margin-top:2px}.kpi span{font-size:12px;color:var(--mut)}
+.kpi.big{grid-column:1/-1;background:var(--pri);border-color:var(--pri)}.kpi.big span,.kpi.big b{color:var(--on)}.kpi.big b{font-size:26px}
+h2{font-size:15px;margin:16px 2px 8px}
+.card{margin-top:12px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-size:12px;color:var(--mut);font-weight:600;text-align:start;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+input,select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-width:0;width:100%}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px}
+.btn{background:var(--pri);color:var(--on);padding:10px 14px;font-weight:600}
+.ghost{background:var(--pri2);color:var(--pri);padding:9px 14px;font-weight:600;margin-top:14px}
+.x{background:none;color:var(--bad);font-size:18px;padding:2px 8px}
+.badge{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--pri2);cursor:pointer}
+.paid{color:var(--ok)}.pend{color:var(--warn)}.low{color:var(--bad);font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;background:none;color:var(--mut);font-size:11px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button i{font-style:normal;font-size:20px}nav button.on{color:var(--pri);font-weight:700}
+.empty{color:var(--mut);text-align:center;padding:14px;font-size:14px}
+.bars{display:flex;align-items:flex-end;gap:14px;height:130px;padding-top:8px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mut);text-align:center}
+.bar div{width:100%;border-radius:8px 8px 0 0;min-height:3px}
+.ic{background:none;font-size:16px;padding:2px 6px;color:var(--pri)}td input,td select{padding:6px 7px;min-width:90px;width:auto}
+.tm{flex:1;display:flex;flex-direction:column;height:100%;font-size:11px;color:var(--mut);text-align:center}.pair{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:3px}.pair i{display:block;width:40%;border-radius:5px 5px 0 0;min-height:2px}
+.hb{margin:10px 0;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap}.hb div{height:8px;border-radius:4px;background:var(--pri);margin-top:3px;flex-basis:100%}
+.rr{display:flex;gap:8px;align-items:center;margin:8px 0}.rr span{flex:1}.rr select{width:auto}.lg{font-size:12px;color:var(--mut);display:flex;gap:12px;margin-top:6px}
+.over{color:var(--bad)}
+.sync{font-size:12px;color:var(--mut);padding:7px 4px;white-space:nowrap}.sync.on{color:var(--ok)}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><input id="co" aria-label="company"><div class="lang" id="lang"><button data-l="0">ع</button><button data-l="1">FR</button><button data-l="2">EN</button></div></div>
+ <p class="sub" id="date"></p>
+ <div class="set"><button class="ghost" id="inst" hidden style="margin:0;padding:6px 12px"></button><span class="sync" id="sync"></span><select id="cur"><option>DZD</option><option>MAD</option><option>TND</option><option>EUR</option><option>USD</option></select></div>
+</header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+// [ar, fr, en]
+const T={
+home:['لوحة التحكم','Tableau de bord','Dashboard'],
+sales:['المبيعات والفواتير','Ventes et factures','Sales & Invoices'],
+stock:['المخزون والمنتجات','Stock et produits','Inventory & Products'],
+staff:['الموظفون والرواتب','Employés et salaires','Staff & Payroll'],
+exp:['المصروفات والمحاسبة','Dépenses et comptabilité','Expenses & Accounting'],
+n_sales:['المبيعات','Ventes','Sales'],n_stock:['المخزون','Stock','Stock'],n_staff:['الموظفون','Équipe','Staff'],n_exp:['المصروفات','Dépenses','Expenses'],
+net:['صافي الربح (الإيرادات المحصلة − المصروفات − الرواتب)','Bénéfice net (encaissé − dépenses − salaires)','Net profit (collected − expenses − payroll)'],
+paid:['إيرادات محصلة','Encaissé','Collected'],pend:['فواتير معلقة','Factures en attente','Pending invoices'],
+expT:['المصروفات','Dépenses','Expenses'],pay:['كتلة الرواتب','Masse salariale','Payroll'],
+sv:['قيمة المخزون','Valeur du stock','Stock value'],sn:['عدد الموظفين','Effectif','Employees'],
+fin:['نظرة مالية','Aperçu financier','Financial overview'],
+b_rev:['إيرادات','Revenus','Revenue'],b_pend:['معلقة','En attente','Pending'],b_exp:['مصروفات','Dépenses','Expenses'],b_pay:['رواتب','Salaires','Payroll'],
+alerts:['تنبيهات المخزون','Alertes de stock','Stock alerts'],ok:['المخزون كافٍ ✓','Stock suffisant ✓','Stock is fine ✓'],
+low:['فقط (الحد','restant (seuil','left (min'],
+add:['إضافة','Ajouter','Add'],none:['لا توجد بيانات بعد','Aucune donnée','No data yet'],
+fill:['يرجى ملء جميع الحقول بشكل صحيح','Veuillez remplir tous les champs correctement','Please fill in all fields correctly'],
+reset:['استعادة البيانات التجريبية','Rétablir les données de démo','Restore demo data'],
+resetQ:['سيتم حذف بياناتك الحالية. متابعة؟','Vos données actuelles seront supprimées. Continuer ?','Your current data will be deleted. Continue?'],
+co:['اسم الشركة','Nom de l’entreprise','Company name'],
+t_sales:['إجمالي الفواتير','Total des factures','Total invoiced'],t_stock:['قيمة المخزون','Valeur du stock','Stock value'],
+t_staff:['كتلة الرواتب الشهرية','Masse salariale mensuelle','Monthly payroll'],t_exp:['إجمالي المصروفات','Total des dépenses','Total expenses'],
+client:['العميل','Client','Client'],amount:['المبلغ','Montant','Amount'],status:['الحالة','Statut','Status'],
+name:['المنتج','Produit','Product'],qty:['الكمية','Quantité','Quantity'],price:['سعر الوحدة','Prix unitaire','Unit price'],min:['حد التنبيه','Seuil d’alerte','Alert level'],
+sname:['الاسم','Nom','Name'],job:['الوظيفة','Poste','Job title'],salary:['الراتب الشهري','Salaire mensuel','Monthly salary'],
+label:['البيان','Libellé','Description'],cat:['الفئة','Catégorie','Category'],
+paidS:['مدفوعة','Payée','Paid'],pendS:['معلقة','En attente','Pending'],
+search:['بحث…','Rechercher…','Search…'],s_new:['الأحدث','Plus récent','Newest'],s_old:['الأقدم','Plus ancien','Oldest'],s_amt:['الأعلى قيمة','Valeur décroissante','Highest value'],s_az:['أ ← ي','A → Z','A → Z'],all:['الكل','Tous','All'],
+report:['تقرير شهري','Rapport mensuel','Monthly report'],n_access:['الصلاحيات','Accès','Access'],access:['إدارة الصلاحيات','Gestion des accès','Access management'],
+r_admin:['مدير','Admin','Admin'],r_accountant:['محاسب','Comptable','Accountant'],r_hr:['موارد بشرية','RH','HR'],r_viewer:['مشاهد','Lecteur','Viewer'],
+accHint:['الأشخاص بدون دور يُعاملون كمشاهدين. المدير يرى كل شيء، المحاسب يعدّل المبيعات والمخزون والمصروفات، الموارد البشرية تدير الموظفين فقط.','Sans rôle, un utilisateur est lecteur. Admin : tout ; Comptable : ventes, stock, dépenses ; RH : employés uniquement.','People without a role are viewers. Admin: everything; Accountant: sales, stock, expenses; HR: staff only.'],
+findUser:['ابحث عن شخص لإضافته','Rechercher une personne','Find a person to add'],
+trend:['الإيرادات والمصروفات (6 أشهر)','Revenus et dépenses (6 mois)','Revenue & expenses (6 months)'],byCat:['المصروفات حسب الفئة','Dépenses par catégorie','Expenses by category'],topCl:['أفضل العملاء','Meilleurs clients','Top clients'],
+rate:['نسبة التحصيل','Taux d’encaissement','Collection rate'],netNP:['الربح قبل الرواتب','Résultat avant salaires','Profit before payroll'],invN:['عدد الفواتير','Nombre de factures','Invoices'],topInv:['أبرز الفواتير','Principales factures','Main invoices'],
+overdue:['متأخرة','En retard','Overdue'],days:['يوم','jours','days'],noOver:['لا توجد فواتير متأخرة ✓','Aucune facture en retard ✓','No overdue invoices ✓'],
+n_journal:['السجل','Journal','Log'],journal:['سجل النشاط','Journal d’activité','Activity log'],act_add:['أضاف','a ajouté','added'],act_upd:['عدّل','a modifié','edited'],act_del:['حذف','a supprimé','deleted'],
+imported:['سجلات مستوردة','enregistrements importés','records imported'],csvBad:['تعذّر استيراد الملف: تحقق من أسماء الأعمدة','Import impossible : vérifiez les colonnes','Import failed: check column names'],
+due:['المهلة','Délai','Terms'],newInv:['فاتورة جديدة من المخزون','Nouvelle facture depuis le stock','New invoice from stock'],create:['إنشاء الفاتورة','Créer la facture','Create invoice'],
+restoreQ:['إرجاع كميات المنتجات إلى المخزون؟','Remettre les quantités en stock ?','Return the quantities to stock?'],noStock:['الكمية غير متوفرة في المخزون','Quantité indisponible en stock','Not enough stock'],receipt:['إيصال (اختياري)','Justificatif (facultatif)','Receipt (optional)'],
+installApp:['⬇ تثبيت كتطبيق','⬇ Installer l’appli','⬇ Install app'],openApp:['فتح التطبيق','Ouvrir l’appli','Open app'],
+edit:['تعديل','Modifier','Edit'],save:['حفظ','Enregistrer','Save'],cancel:['إلغاء','Annuler','Cancel'],pdf:['تصدير PDF','Exporter en PDF','Export PDF'],
+inv:['فاتورة','Facture','Invoice'],no:['الرقم','N°','No.'],date:['التاريخ','Date','Date'],billTo:['فاتورة إلى','Facturé à','Billed to'],total:['الإجمالي','Total','Total'],
+syncOn:['● مزامنة مشتركة','● Synchro partagée','● Shared sync'],syncOff:['○ وضع محلي','○ Mode local','○ Local mode'],
+err:['تعذّر الحفظ (قد تكون صلاحيتك للقراءة فقط)','Échec de l’enregistrement (lecture seule ?)','Save failed (you may have read-only access)'],
+delQ:['حذف هذا السجل؟','Supprimer cet enregistrement ?','Delete this record?'],load:['جارٍ التحميل…','Chargement…','Loading…'],
+thanks:['شكرًا لتعاملكم معنا','Merci pour votre confiance','Thank you for your business'],dlErr:['التنزيل غير متاح هنا','Téléchargement indisponible','Download unavailable here'],
+rent:['إيجار','Loyer','Rent'],util:['خدمات','Charges','Utilities'],mkt:['تسويق','Marketing','Marketing'],trans:['نقل','Transport','Transport'],other:['أخرى','Autres','Other']
+};
+const CUR={DZD:['د.ج','DA'],MAD:['د.م','MAD'],TND:['د.ت','TND'],EUR:['€','€'],USD:['$','$']};
+const LOC=['ar-DZ-u-nu-latn','fr-FR','en-US'],DIR=['rtl','ltr','ltr'],LC=['ar','fr','en'];
+const get=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const PERM={admin:{tabs:['home','sales','stock','staff','exp','access','journal'],w:['sales','stock','staff','exp']},accountant:{tabs:['home','sales','stock','exp'],w:['sales','stock','exp']},hr:{tabs:['staff'],w:['staff']},viewer:{tabs:['home','sales','stock','exp'],w:[]}};
+let ASSETS=null,IB={lines:[]},LOG=[],ME={role:'admin',id:null,owner:false,edit:true},ROLES={},PROF={},Q={},SORT={},FLT={},RM=new Date().toISOString().slice(0,7);
+const can=k=>PERM[ME.role].w.includes(k),seeStaff=()=>PERM[ME.role].tabs.includes('staff');
+const setRole=()=>{ME.role=ME.owner?'admin':(ROLES[ME.id]||(ME.edit?'admin':'viewer'))};
+let L=+get('co_lang',0),C='DZD',CO='',db=null,pending=false,edit=null;
+const t=k=>T[k][L];
+const fmt=n=>new Intl.NumberFormat(LOC[L]).format(Math.round(n))+' '+CUR[C][L?1:0];
+const uid=()=>Math.random().toString(36).slice(2,10);
+const KEYS=['sales','stock','staff','exp'];
+const D={sales:[],stock:[],staff:[],exp:[]};
+const today=()=>new Date().toISOString().slice(0,10);
+function localLoad(){let x;try{x=JSON.parse(get('co_data3','null'))}catch(e){}
+ if(x&&x.sales){KEYS.forEach(k=>D[k]=x[k]||[]);C=x.C||'DZD';CO=x.CO||''}
+ else{D.sales=[['INV-001','Amal SARL',185000,'paid'],['INV-002','Nour Trading',92000,'pend'],['INV-003','Salam Shop',64500,'paid']].map((r,i)=>({id:uid(),no:r[0],client:r[1],amount:r[2],status:r[3],date:today(),ts:i}));
+ D.stock=[['Article A',120,850,30],['Article B',12,2400,20],['Article C',45,1300,15]].map((r,i)=>({id:uid(),name:r[0],qty:r[1],price:r[2],min:r[3],ts:i}));
+ D.staff=[['Ahmed B.','Comptable',65000],['Sara M.','Ventes',58000],['Youcef K.','Stock',42000]].map((r,i)=>({id:uid(),name:r[0],job:r[1],salary:r[2],ts:i}));
+ D.exp=[['Loyer','rent',45000],['Énergie','util',12800],['Pub','mkt',18000]].map((r,i)=>({id:uid(),label:r[0],cat:r[1],amount:r[2],ts:i}))}}
+const saveLocal=()=>put('co_data3',JSON.stringify({sales:D.sales,stock:D.stock,staff:D.staff,exp:D.exp,C,CO}));
+const M={
+ sales:[{k:'no',a:1},{k:'client'},{k:'amount',n:1},{k:'status',o:['paid','pend'],s:1},{k:'due',a:1},{k:'date',a:1}],
+ stock:[{k:'name'},{k:'qty',n:1,r:1},{k:'price',n:1},{k:'min',n:1,r:1}],
+ staff:[{k:'sname',f:'name'},{k:'job'},{k:'salary',n:1}],
+ exp:[{k:'label'},{k:'cat',o:['rent','util','mkt','trans','other']},{k:'amount',n:1},{k:'date',a:1}]
+};
+const TABS=[['home','▦',''],['sales','🧾','n_sales'],['stock','📦','n_stock'],['staff','👥','n_staff'],['exp','💳','n_exp'],['access','🔑','n_access'],['journal','📜','n_journal']];
+let cur=(location.hash||'#home').slice(1);if(!TABS.some(x=>x[0]===cur))cur='home';
+const sum=(a,k)=>a.reduce((s,x)=>s+(+x[k]||0),0);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fk=f=>f.f||f.k;
+const monthsBack=n=>{const a=[],d=new Date();for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);a.push(x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'))}return a};
+const mLabel=(m,o)=>new Intl.DateTimeFormat(LOC[L],o).format(new Date(m+'-15'));
+const inM=(r,m)=>(r.date||'').startsWith(m);
+function home(){
+ const ss=seeStaff();
+ const paid=sum(D.sales.filter(s=>s.status==='paid'),'amount'),pend=sum(D.sales.filter(s=>s.status!=='paid'),'amount');
+ const exp=sum(D.exp,'amount'),pay=sum(D.staff,'salary');
+ const sv=D.stock.reduce((s,p)=>s+p.qty*p.price,0),low=D.stock.filter(p=>+p.qty<=+p.min);
+ const rate=paid+pend?Math.round(paid/(paid+pend)*100):0;
+ const ms=monthsBack(6),rv=ms.map(m=>sum(D.sales.filter(s=>s.status==='paid'&&inM(s,m)),'amount')),ex=ms.map(m=>sum(D.exp.filter(e=>inM(e,m)),'amount'));
+ const mx=Math.max(...rv,...ex,1);
+ const cats=M.exp.find(f=>f.o).o.map(c=>[c,sum(D.exp.filter(e=>e.cat===c),'amount')]).filter(c=>c[1]>0).sort((a,b)=>b[1]-a[1]),cm=Math.max(...cats.map(c=>c[1]),1);
+ const cl={};D.sales.filter(s=>s.status==='paid').forEach(s=>cl[s.client]=(cl[s.client]||0)+(+s.amount||0));
+ const top=Object.entries(cl).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ return `<div class="grid"><div class="kpi big"><span>${ss?t('net'):t('netNP')}</span><b>${fmt(paid-exp-(ss?pay:0))}</b></div>
+ <div class="kpi"><span>${t('paid')}</span><b>${fmt(paid)}</b></div><div class="kpi"><span>${t('pend')}</span><b>${fmt(pend)}</b></div>
+ <div class="kpi"><span>${t('rate')}</span><b>${rate}%</b></div><div class="kpi"><span>${t('expT')}</span><b>${fmt(exp)}</b></div>
+ ${ss?`<div class="kpi"><span>${t('pay')}</span><b>${fmt(pay)}</b></div>`:''}<div class="kpi"><span>${t('sv')}</span><b>${fmt(sv)}</b></div>
+ ${ss?`<div class="kpi"><span>${t('sn')}</span><b>${D.staff.length}</b></div>`:''}</div>
+ <div class="card"><b>${t('trend')}</b><div class="bars">${ms.map((m,i)=>`<div class="tm"><div class="pair"><i style="height:${rv[i]/mx*100}%;background:var(--ok)"></i><i style="height:${ex[i]/mx*100}%;background:var(--bad)"></i></div>${esc(mLabel(m,{month:'short'}))}</div>`).join('')}</div>
+ <div class="lg"><span style="color:var(--ok)">■ ${t('b_rev')}</span><span style="color:var(--bad)">■ ${t('b_exp')}</span></div></div>
+ <div class="card"><b>${t('byCat')}</b>${cats.length?cats.map(c=>`<div class="hb"><span>${t(c[0])}</span><span>${fmt(c[1])}</span><div style="width:${c[1]/cm*100}%"></div></div>`).join(''):`<p class="empty">${t('none')}</p>`}</div>
+ <div class="card"><b>${t('topCl')}</b>${top.length?top.map(c=>`<div class="hb"><span>${esc(c[0])}</span><span>${fmt(c[1])}</span></div>`).join(''):`<p class="empty">${t('none')}</p>`}</div>
+ <div class="card"><b>${t('overdue')} (${D.sales.filter(isOver).length})</b>${D.sales.filter(isOver).map(r=>`<p class="low" style="margin:8px 0 0">⏰ ${esc(r.no||'')} ${esc(r.client)}: ${fmt(r.amount)} · ${days(r)-(r.due||30)} ${t('days')}</p>`).join('')||`<p class="empty">${t('noOver')}</p>`}</div>
+ <div class="card"><b>${t('alerts')}</b>${low.length?low.map(p=>`<p class="low" style="margin:8px 0 0">⚠ ${esc(p.name)}: ${esc(p.qty)} ${t('low')} ${esc(p.min)})</p>`).join(''):`<p class="empty">${t('ok')}</p>`}</div>
+ <div class="card"><b>${t('report')}</b><div class="add"><input type="month" id="rm" value="${esc(RM)}"><button class="btn" id="rpt">${t('pdf')}</button></div></div>
+ ${db?'':`<button class="ghost" id="reset">${t('reset')}</button>`}`;
+}
+const days=r=>Math.floor((Date.now()-new Date(r.date))/864e5),isOver=r=>r.status!=='paid'&&r.date&&days(r)>(r.due||30);
+const NUM={sales:'amount',stock:'qty',staff:'salary',exp:'amount'},TXT={sales:'client',stock:'name',staff:'name',exp:'label'};
+function view(key){
+ let r=D[key].slice();const q=(Q[key]||'').toLowerCase(),fl=M[key].find(f=>f.o),ff=FLT[key];
+ if(q)r=r.filter(x=>Object.entries(x).some(([k,v])=>k!=='id'&&k!=='ts'&&String(v).toLowerCase().includes(q)||(M[key].some(f=>f.o&&f.k===k)&&t(f.s?v+'S':v).toLowerCase().includes(q))));
+ if(ff&&ff!=='all')r=r.filter(x=>x[fl.k]===ff);
+ const s=SORT[key]||'new';
+ r.sort(s==='old'?(a,b)=>(a.ts||0)-(b.ts||0):s==='amt'?(a,b)=>(+b[NUM[key]]||0)-(+a[NUM[key]]||0):s==='az'?(a,b)=>String(a[TXT[key]]).localeCompare(String(b[TXT[key]]),LC[L]):(a,b)=>(b.ts||0)-(a.ts||0));
+ return r;
+}
+const cellH=(f,r)=>f.k==='due'?esc(r.due||30)+' '+t('days'):f.s?`<span class="badge ${isOver(r)?'over':esc(r.status)}" data-tog>${isOver(r)?t('overdue'):t(r.status+'S')}</span>`:f.o?t(r[f.k]):f.n?(f.r?esc(r[fk(f)]):fmt(r[fk(f)])):esc(r[fk(f)]||'');
+const inpH=(f,r,p)=>f.o?`<select id="${p}${f.k}">${f.o.map(o=>`<option value="${o}" ${r&&r[f.k]===o?'selected':''}>${t(f.s?o+'S':o)}</option>`).join('')}</select>`:`<input id="${p}${f.k}" placeholder="${t(f.k)}" value="${r?esc(r[fk(f)]):''}" ${f.n?'type="number" inputmode="decimal" min="0"':''}>`;
+function tbl(key){
+ const F=M[key],rows=view(key),W=can(key);
+ const tot={sales:sum(rows,'amount'),stock:rows.reduce((s,p)=>s+p.qty*p.price,0),staff:sum(rows,'salary'),exp:sum(rows,'amount')}[key];
+ const row=r=>{const ed=edit&&edit.id===r.id;
+  return `<tr data-id="${esc(r.id)}">${F.map(f=>`<td>${ed&&!f.a?inpH(f,r,'e_'):cellH(f,r)}</td>`).join('')}<td>${ed?`<button class="ic" data-save title="${t('save')}">✓</button><button class="x" data-cancel title="${t('cancel')}">✕</button>`:`${key==='exp'&&/^\/_blob\//.test(r.rc||'')?`<a class="ic" href="${esc(r.rc)}" target="_blank" rel="noopener">📎</a>`:''}${key==='sales'?`<button class="ic" data-pdf title="${t('pdf')}">📄</button>`:''}${W?`<button class="ic" data-edit title="${t('edit')}">✎</button><button class="x" data-del>🗑</button>`:''}`}</td></tr>`};
+ return `<b>${t('t_'+key)}: ${fmt(tot)}</b><div class="tw"><table><tr>${F.map(f=>`<th>${t(f.k)}</th>`).join('')}<th></th></tr>${rows.length?rows.map(row).join(''):`<tr><td colspan="9" class="empty">${t('none')}</td></tr>`}</table></div>`;
+}
+const ibLines=()=>IB.lines.map((l,i)=>`<div class="rr"><span>${esc(l.name)} × ${l.qty}</span><b>${fmt(l.qty*l.price)}</b><button class="x" data-ibx="${i}">✕</button></div>`).join('')+(IB.lines.length?`<div class="rr"><span>${t('total')}</span><b>${fmt(IB.lines.reduce((s,l)=>s+l.qty*l.price,0))}</b></div>`:'');
+const ibHTML=()=>`<div class="card"><b>${t('newInv')}</b><div class="add" style="margin-top:8px"><input id="ib_c" placeholder="${t('client')}"><select id="ib_d">${[15,30,45,60].map(d=>`<option value="${d}" ${d===30?'selected':''}>${t('due')}: ${d} ${t('days')}</option>`).join('')}</select></div><div id="ib_l">${ibLines()}</div>
+ <div class="add"><select id="ib_p">${D.stock.filter(p=>p.qty>0).map(p=>`<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.qty)})</option>`).join('')}</select><input id="ib_q" type="number" min="1" value="1"><button class="ghost" style="margin:0" id="ib_add">+ ${t('add')}</button></div><button class="btn" style="margin-top:12px" id="ib_go">${t('create')}</button></div>`;
+function mod(key){
+ const F=M[key],fl=F.find(f=>f.o),W=can(key);
+ return `<h2>${t(key)}</h2>${key==='sales'&&W?ibHTML():''}<div class="card"><div class="add" style="margin:0 0 10px"><input id="q" type="search" placeholder="${t('search')}" value="${esc(Q[key]||'')}">
+ <select id="srt">${['new','old','amt','az'].map(o=>`<option value="${o}" ${(SORT[key]||'new')===o?'selected':''}>${t('s_'+o)}</option>`).join('')}</select>
+ ${fl?`<select id="flt"><option value="all">${t('all')}</option>${fl.o.map(o=>`<option value="${o}" ${FLT[key]===o?'selected':''}>${t(fl.s?o+'S':o)}</option>`).join('')}</select>`:''}</div>
+ <div id="tbl">${tbl(key)}</div>
+ ${W?`<div class="add">${F.filter(f=>!f.a).map(f=>inpH(f,null,'f_')).join('')}${key==='exp'&&ASSETS?`<label style="grid-column:1/-1;font-size:12px;color:var(--mut)">📎 ${t('receipt')} <input type="file" id="f_rc" accept="image/*,application/pdf"></label>`:''}<button class="btn" data-add>${t('add')}</button></div>`:''}
+ <div style="display:flex;gap:8px;margin-top:12px"><button class="ghost" style="margin:0" data-csv>⬇ CSV</button>${W?`<label class="ghost" style="margin:0;display:inline-block;cursor:pointer;border-radius:10px">⬆ CSV<input type="file" id="csvf" accept=".csv,text/csv" hidden></label>`:''}</div></div>`;
+}
+function journal(){
+ return `<h2>${t('journal')}</h2><div class="card">${LOG.length?LOG.map(l=>`<div class="rr"><span><b>${esc(l.name||'—')}</b> ${['add','upd','del'].includes(l.act)?t('act_'+l.act):''} ${T[l.mod]?t(l.mod):''}${l.desc?' — '+esc(l.desc):''}</span><small class="sub" style="margin:0">${esc(new Date(l.ts).toLocaleString(LOC[L],{dateStyle:'short',timeStyle:'short'}))}</small></div>`).join(''):`<p class="empty">${t('none')}</p>`}</div>`;
+}
+function access(){
+ const ro=r=>['admin','accountant','hr','viewer'].map(o=>`<option value="${o}" ${r===o?'selected':''}>${t('r_'+o)}</option>`).join('');
+ return `<h2>${t('access')}</h2><div class="card"><p class="sub">${t('accHint')}</p>
+ ${Object.entries(ROLES).map(([id,r])=>`<div class="rr"><span>${esc((PROF[id]&&PROF[id].name)||id.slice(0,6))}</span><select data-ru="${esc(id)}">${ro(r)}</select><button class="x" data-rdel="${esc(id)}">✕</button></div>`).join('')||`<p class="empty">${t('none')}</p>`}
+ <input id="us" type="search" placeholder="${t('findUser')}"><div id="ur"></div></div>`;
+}
+function render(keepScroll){
+ const h=document.documentElement;h.lang=LC[L];h.dir=DIR[L];
+ const al=PERM[ME.role].tabs;if(!al.includes(cur)||((cur==='access'||cur==='journal')&&!db))cur=al[0];
+ document.getElementById('app').innerHTML=cur==='home'?home():cur==='access'?access():cur==='journal'?journal():mod(cur);
+ document.getElementById('nav').innerHTML=TABS.filter(x=>al.includes(x[0])&&((x[0]!=='access'&&x[0]!=='journal')||db)).map(x=>`<button class="${x[0]===cur?'on':''}" data-t="${x[0]}"><i>${x[1]}</i>${x[0]==='home'?t('home'):t(x[2])}</button>`).join('');
+ document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',+b.dataset.l===L));
+ const co=document.getElementById('co');co.placeholder=t('co');co.value=CO;
+ document.getElementById('cur').value=C;
+ document.getElementById('date').textContent=new Date().toLocaleDateString(LOC[L],{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const ib=document.getElementById('inst');if(ib.dataset.k)ib.textContent=t(ib.dataset.k);
+ const sy=document.getElementById('sync');sy.textContent=t(db?'syncOn':'syncOff')+(db?' · '+t('r_'+ME.role):'');sy.className='sync'+(db?' on':'');
+ document.title=CO||t('co');
+ if(!keepScroll)scrollTo(0,0);
+}
+const guard=async f=>{try{await f()}catch(e){alert(t('err'))}};
+const col=k=>db.collection(k);
+const dsc=(k,o)=>o?String(o[TXT[k]]??o.name??o.label??''):'';
+const logIt=(act,k,o)=>{if(db)db.collection('log').add({ts:Date.now(),uid:ME.id||'',name:ME.name||'',act,mod:k,desc:dsc(k,o).slice(0,80)}).catch(()=>{})};
+async function addRow(k,o){o.ts=Date.now();if(db){await col(k).add(o);logIt('add',k,o)}else{o.id=uid();D[k].push(o);saveLocal();render(1)}}
+async function updRow(k,id,o){if(db){await col(k).doc(id).update(o);logIt('upd',k,{...(D[k].find(r=>r.id===id)||{}),...o})}else{Object.assign(D[k].find(r=>r.id===id),o);saveLocal();render(1)}}
+async function delRow(k,id){if(db){const r0=D[k].find(r=>r.id===id);await col(k).doc(id).delete();logIt('del',k,r0)}else{D[k]=D[k].filter(r=>r.id!==id);saveLocal();render(1)}}
+function readF(p,allowA){const o={};let ok=true;
+ M[cur].filter(f=>!f.a).forEach(f=>{let v=document.getElementById(p+f.k).value.trim();
+  if(f.n){v=parseFloat(v);if(isNaN(v)||v<0){if(f.k==='min')v=0;else ok=false}}else if(!v)ok=false;o[fk(f)]=v});
+ return ok?o:null}
+const nextNo=()=>'INV-'+String(Math.max(0,...D.sales.map(r=>parseInt(String(r.no||'').replace(/\D/g,''))||0))+1).padStart(3,'0');
+document.addEventListener('click',e=>{
+ const lg=e.target.closest('[data-l]');if(lg){L=+lg.dataset.l;put('co_lang',L);render(1);return}
+ const tb=e.target.closest('[data-t]');if(tb){cur=tb.dataset.t;edit=null;try{location.hash=cur}catch(_){}render();return}
+ const tr=e.target.closest('tr[data-id]'),id=tr?tr.dataset.id:null,row=id?D[cur].find(r=>r.id===id):null;
+ if(e.target.closest('#reset')){if(confirm(t('resetQ'))){localStorage.removeItem('co_data3');localLoad();render()}return}
+ if(e.target.closest('[data-del]')){if(confirm(t('delQ'))){const rs=cur==='sales'&&row&&row.items&&row.items.length&&confirm(t('restoreQ'));guard(async()=>{await delRow(cur,id);if(rs)for(const i of row.items){const p=D.stock.find(x=>x.id===i.pid);if(p)await updRow('stock',i.pid,{qty:(+p.qty||0)+i.qty})}})}return}
+ if(e.target.closest('[data-edit]')){edit={id};render(1);return}
+ if(e.target.closest('[data-cancel]')){edit=null;render(1);if(pending)pending=false;return}
+ if(e.target.closest('[data-save]')){const o=readF('e_');if(!o){alert(t('fill'));return}edit=null;guard(()=>updRow(cur,id,o));return}
+ if(e.target.closest('[data-tog]')){if(!can('sales'))return;guard(()=>updRow('sales',id,{status:row.status==='paid'?'pend':'paid'}));return}
+ if(e.target.closest('[data-pdf]')){guard2(()=>invoicePDF(row));return}
+ if(e.target.closest('[data-add]')){const o=readF('f_');if(!o){alert(t('fill'));return}
+  if(cur==='sales'){o.no=nextNo()}if(cur==='sales'||cur==='exp')o.date=today();guard(async()=>{if(cur==='sales')o.due=30;if(cur==='exp'){const fi=document.getElementById('f_rc');if(fi&&fi.files[0]&&ASSETS){const a=await ASSETS.upload(fi.files[0]);o.rc=a.url}}await addRow(cur,o)}).then(()=>{if(db)document.querySelectorAll('#tbl ~ .add input').forEach(i=>i.value='')});}
+});
+const csvEsc=v=>{v=String(v==null?'':v);return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+async function dlSave(name,blob){let d=null;try{if(window.claude)d=await claude.use('downloads')}catch(_){}
+ if(d){await d.save({filename:name,data:blob});return}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+async function exportCSV(k){const c=M[k].map(fk),txt=c.join(',')+'\n'+D[k].map(r=>c.map(x=>csvEsc(r[x])).join(',')).join('\n');
+ await dlSave(k+'.csv',new Blob(['\ufeff'+txt],{type:'text/csv'}))}
+function parseCSV(s){s=s.replace(/^\ufeff/,'');const l=s.split(/\r?\n/)[0],d=(l.match(/;/g)||[]).length>(l.match(/,/g)||[]).length?';':',',rows=[];let r=[],c='',q=false;
+ for(let i=0;i<s.length;i++){const ch=s[i];if(q){if(ch==='"'){if(s[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch==='"')q=true;else if(ch===d){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&s[i+1]==='\n')i++;r.push(c);c='';if(r.some(x=>x!==''))rows.push(r);r=[]}else c+=ch}
+ r.push(c);if(r.some(x=>x!==''))rows.push(r);return rows}
+async function importCSV(file){
+ const rows=parseCSV(await file.text()),head=(rows[0]||[]).map(h=>h.trim().toLowerCase()),F=M[cur].filter(f=>!f.a);
+ if(F.some(f=>head.indexOf(fk(f).toLowerCase())<0)){alert(t('csvBad'));return}
+ let n=parseInt(nextNo().slice(4)),ok=0;
+ for(const r of rows.slice(1,201)){const o={};let good=true;
+  F.forEach(f=>{let v=(r[head.indexOf(fk(f).toLowerCase())]||'').trim();
+   if(f.n){v=parseFloat(v);if(isNaN(v)||v<0)good=false}else if(!v||(f.o&&!f.o.includes(v)))good=false;o[fk(f)]=v});
+  if(!good)continue;
+  const di=head.indexOf('date'),dv=di>=0?(r[di]||'').trim():'';
+  if(cur==='sales'||cur==='exp')o.date=/^\d{4}-\d{2}-\d{2}$/.test(dv)?dv:today();
+  if(cur==='sales'){const ni=head.indexOf('no');o.no=ni>=0&&r[ni]?r[ni].trim():'INV-'+String(n++).padStart(3,'0')}
+  await addRow(cur,o);ok++}
+ alert(ok+' '+t('imported'));
+}
+const rolesSet=o=>guard(()=>db.doc('meta/roles').set(o));
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-csv]'))guard2(()=>exportCSV(cur));
+ const ibUp=()=>{document.getElementById('ib_l').innerHTML=ibLines()};
+ if(e.target.closest('#ib_add')){const p=D.stock.find(x=>x.id===document.getElementById('ib_p').value),q=parseInt(document.getElementById('ib_q').value);
+  const have=p?IB.lines.filter(l=>l.pid===p.id).reduce((a,l)=>a+l.qty,0):0;
+  if(!p||!(q>0)||q+have>p.qty){alert(t('noStock'));return}
+  const ex=IB.lines.find(l=>l.pid===p.id);if(ex)ex.qty+=q;else IB.lines.push({pid:p.id,name:p.name,qty:q,price:+p.price});ibUp()}
+ const ix=e.target.closest('[data-ibx]');if(ix){IB.lines.splice(+ix.dataset.ibx,1);ibUp()}
+ if(e.target.closest('#ib_go')){const c=document.getElementById('ib_c').value.trim();if(!c||!IB.lines.length){alert(t('fill'));return}
+  const lines=IB.lines.slice(),dd=+document.getElementById('ib_d').value;
+  guard(async()=>{await addRow('sales',{client:c,amount:lines.reduce((a,l)=>a+l.qty*l.price,0),status:'pend',no:nextNo(),date:today(),due:dd,items:lines});
+   for(const l of lines){const p=D.stock.find(x=>x.id===l.pid);if(p)await updRow('stock',l.pid,{qty:Math.max(0,(+p.qty||0)-l.qty)})}
+   IB.lines=[];render(1)})}
+ if(e.target.closest('#rpt'))guard2(()=>monthlyPDF(RM));
+ const ad=e.target.closest('[data-radd]');if(ad){rolesSet({...ROLES,[ad.dataset.radd]:'viewer'});PROF[ad.dataset.radd]={name:ad.dataset.nm};document.getElementById('ur').innerHTML='';document.getElementById('us').value=''}
+ const rd=e.target.closest('[data-rdel]');if(rd){const o={...ROLES};delete o[rd.dataset.rdel];rolesSet(o)}
+});
+document.addEventListener('input',async e=>{
+ const i=e.target.id;
+ if(i==='q'){Q[cur]=e.target.value;document.getElementById('tbl').innerHTML=tbl(cur)}
+ if(i==='us'){try{const u=await claude.use('user'),r=(await u.search(e.target.value)).filter(p=>!p.isMe);
+  document.getElementById('ur').innerHTML=r.slice(0,6).map(p=>`<button class="ghost" style="margin:6px 6px 0 0" data-radd="${esc(p.id)}" data-nm="${esc(p.name)}">+ ${esc(p.name||p.id.slice(0,6))}</button>`).join('')}catch(_){}}
+});
+document.addEventListener('change',e=>{
+ const i=e.target.id;
+ if(i==='srt'){SORT[cur]=e.target.value;document.getElementById('tbl').innerHTML=tbl(cur)}
+ if(i==='flt'){FLT[cur]=e.target.value;document.getElementById('tbl').innerHTML=tbl(cur)}
+ if(i==='rm'&&e.target.value)RM=e.target.value;
+ if(i==='csvf'&&e.target.files[0]){const f=e.target.files[0];e.target.value='';guard(()=>importCSV(f))}
+ if(e.target.dataset&&e.target.dataset.ru)rolesSet({...ROLES,[e.target.dataset.ru]:e.target.value});
+});
+const guard2=async f=>{try{await f()}catch(e){alert(t('dlErr'))}};
+document.addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!edit&&!busy()){pending=false;render(1)}},150));
+const busy=()=>{const a=document.activeElement;return a&&a.closest&&a.closest('#app')&&/INPUT|SELECT/.test(a.tagName)};
+const softRender=()=>{if(edit||busy())pending=true;else render(1)};
+let tm;
+document.getElementById('co').addEventListener('input',e=>{CO=e.target.value;document.title=CO||t('co');clearTimeout(tm);
+ tm=setTimeout(()=>{if(db)db.doc('meta/settings').set({co:CO,cur:C}).catch(()=>{});else saveLocal()},600)});
+document.getElementById('cur').addEventListener('change',e=>{C=e.target.value;if(db)db.doc('meta/settings').set({co:CO,cur:C}).catch(()=>{});else saveLocal();render(1)});
+
+async function invoicePDF(r){
+ try{await document.fonts.load('700 30px Cairo')}catch(_){}
+ const W=1240,H=1754,rtl=L===0,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ const x=cv.getContext('2d'),F='Cairo, Tahoma, Arial, sans-serif',xs=rtl?W-90:90,xe=rtl?90:W-90;
+ x.direction=rtl?'rtl':'ltr';x.fillStyle='#fff';x.fillRect(0,0,W,H);
+ x.fillStyle='#0f5c52';x.fillRect(0,0,W,230);
+ x.fillStyle='#fff';x.textBaseline='alphabetic';x.textAlign='start';
+ x.font='700 60px '+F;x.fillText(CO||t('co'),xs,110);
+ x.font='600 38px '+F;x.textAlign='end';x.fillText(t('inv')+' '+(r.no||''),xe,110);
+ x.textAlign='start';x.font='400 30px '+F;x.fillText(r.date||'',xs,180);
+ const line=(lab,val,y,big)=>{x.textAlign='start';x.fillStyle='#6b7775';x.font='400 32px '+F;x.fillText(lab,xs,y);
+  x.textAlign='end';x.fillStyle='#1d2b2a';x.font=(big?'700 44px ':'600 34px ')+F;x.fillText(val,xe,y)};
+ line(t('billTo'),r.client,380);x.fillStyle='#e4dfd3';x.fillRect(90,410,W-180,3);
+ line(t('no'),r.no||'',490);line(t('date'),r.date||'',570);
+ x.fillStyle='#e4dfd3';x.fillRect(90,610,W-180,3);
+ line(t('status'),t(r.status+'S'),690);
+ let yy=780;(r.items||[]).slice(0,10).forEach(i=>{line(i.name+' × '+i.qty,fmt(i.qty*i.price),yy+30);yy+=62});
+ x.fillStyle='#e8f1ef';x.fillRect(90,yy+20,W-180,140);
+ line(t('total'),fmt(r.amount),yy+110,1);
+ x.textAlign='center';x.fillStyle='#6b7775';x.font='400 30px '+F;x.fillText(t('thanks'),W/2,H-120);
+ await savePDF(cv,(r.no||'invoice')+'.pdf');
+}
+
+async function savePDF(cv,name){
+ const jpg=new Uint8Array(await new Promise(res=>cv.toBlob(b=>b.arrayBuffer().then(res),'image/jpeg',.92)));
+ const enc=new TextEncoder(),ch=[],of=[];let n=0;
+ const push=b=>{if(typeof b==='string')b=enc.encode(b);ch.push(b);n+=b.length};
+ const obj=(i,body)=>{of[i]=n;push(i+' 0 obj\n'+body+'\nendobj\n')};
+ push('%PDF-1.4\n');obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
+ obj(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</Im0 5 0 R>>>>/Contents 4 0 R>>');
+ const cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';obj(4,`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`);
+ of[5]=n;push(`5 0 obj\n<</Type/XObject/Subtype/Image/Width ${cv.width}/Height ${cv.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>\nstream\n`);push(jpg);push('\nendstream\nendobj\n');
+ const xo=n;let xr='xref\n0 6\n0000000000 65535 f \n';for(let i=1;i<=5;i++)xr+=String(of[i]).padStart(10,'0')+' 00000 n \n';
+ push(xr+`trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${xo}\n%%EOF`);
+ await dlSave(name,new Blob(ch,{type:'application/pdf'}));
+}
+
+async function monthlyPDF(m){
+ try{await document.fonts.load('700 30px Cairo')}catch(_){}
+ const W=1240,H=1754,rtl=L===0,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ const x=cv.getContext('2d'),F='Cairo, Tahoma, Arial, sans-serif',xs=rtl?W-90:90,xe=rtl?90:W-90;
+ x.direction=rtl?'rtl':'ltr';x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#0f5c52';x.fillRect(0,0,W,230);
+ x.fillStyle='#fff';x.textAlign='start';x.font='700 60px '+F;x.fillText(CO||t('co'),xs,110);
+ x.font='400 36px '+F;x.fillText(t('report')+' — '+mLabel(m,{month:'long',year:'numeric'}),xs,185);
+ const S=D.sales.filter(r=>inM(r,m)),E=D.exp.filter(r=>inM(r,m)),ss=seeStaff();
+ const paid=sum(S.filter(r=>r.status==='paid'),'amount'),pend=sum(S.filter(r=>r.status!=='paid'),'amount'),exp=sum(E,'amount'),pay=ss?sum(D.staff,'salary'):0;
+ let y=330;
+ const line=(lab,val,big,col)=>{x.textAlign='start';x.fillStyle='#6b7775';x.font='400 32px '+F;x.fillText(lab,xs,y);
+  x.textAlign='end';x.fillStyle=col||'#1d2b2a';x.font=(big?'700 40px ':'600 33px ')+F;x.fillText(val,xe,y);y+=72};
+ const rule=()=>{x.fillStyle='#e4dfd3';x.fillRect(90,y-40,W-180,3);y+=20};
+ line(t('invN'),String(S.length));line(t('paid'),fmt(paid),0,'#2e7d4f');line(t('pend'),fmt(pend),0,'#b7791f');rule();
+ line(t('expT'),fmt(exp),0,'#c0392b');
+ M.exp.find(f=>f.o).o.forEach(c=>{const v=sum(E.filter(r=>r.cat===c),'amount');if(v>0){x.globalAlpha=.8;line('   '+t(c),fmt(v));x.globalAlpha=1}});
+ if(ss)line(t('pay'),fmt(pay));rule();
+ x.fillStyle='#e8f1ef';x.fillRect(90,y-55,W-180,110);y+=12;line(ss?t('net'):t('netNP'),fmt(paid-exp-pay),1);y+=50;
+ x.textAlign='start';x.fillStyle='#1d2b2a';x.font='700 34px '+F;x.fillText(t('topInv'),xs,y);y+=64;
+ S.slice().sort((a,b)=>b.amount-a.amount).slice(0,6).forEach(r=>line((r.no||'')+'  '+r.client,fmt(r.amount)));
+ await savePDF(cv,'report-'+m+'.pdf');
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();const b=document.getElementById('inst');b.hidden=false;b.dataset.k='installApp';b.textContent=t('installApp');b.onclick=()=>e.prompt()});
+async function init(){
+ document.getElementById('app').innerHTML=`<p class="empty">${t('load')}</p>`;
+ try{const d=window.claude&&await claude.use('desktop');if(d&&d.install){const st=await d.install.state(),b=document.getElementById('inst');
+  if(st==='available'||st==='installed'){const op=st==='installed'&&d.install.open;b.hidden=false;b.dataset.k=op?'openApp':'installApp';b.textContent=t(b.dataset.k);b.onclick=()=>d.install[op?'open':'request']().catch(()=>{})}}}catch(e){}
+ try{if(window.claude)db=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),6000))])}catch(e){db=null}
+ if(!db){localLoad();render();return}
+ const fail=()=>{if(db){db=null;localLoad();render()}};
+ let first=new Set();const N=KEYS.length+2;
+ try{const u=await claude.use('user');if(u){ME.id=await u.id();ME.owner=await u.isOwner();ME.edit=await u.canEdit();ME.name=(await u.me()).name}else ME.edit=false}catch(e){ME.edit=false}
+ setRole();
+ try{ASSETS=await claude.use('assets')}catch(e){ASSETS=null}
+ if(ME.role==='admin')db.collection('log').orderBy('ts','desc').limit(100).onSnapshot(sn=>{LOG=sn.docs.map(d=>d.data());if(cur==='journal')softRender()},()=>{});
+ KEYS.forEach(k=>col(k).onSnapshot(sn=>{D[k]=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.ts||0)-(b.ts||0));
+  if(!first.has(k)){first.add(k);if(first.size>=N)render(1);return}softRender()},fail));
+ db.doc('meta/settings').onSnapshot(sn=>{const d=sn.data()||{};if(d.co!==undefined&&document.activeElement.id!=='co')CO=d.co;if(CUR[d.cur])C=d.cur;
+  if(!first.has('m')){first.add('m');if(first.size>=N)render();return}softRender()},fail);
+ db.doc('meta/roles').onSnapshot(async sn=>{ROLES=sn.data()||{};setRole();
+  try{const u=await claude.use('user'),ids=Object.keys(ROLES);if(u&&ids.length){const p=await u.profiles(ids);ids.forEach(i=>{if(p[i])PROF[i]=p[i]})}}catch(_){}
+  if(!first.has('r')){first.add('r');if(first.size>=N)render();return}softRender()},fail);
+}
+init();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>
